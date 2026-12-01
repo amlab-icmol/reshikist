@@ -1,4 +1,4 @@
-#import "@preview/reshikist:0.3.2": chem-image
+#import "@preview/reshikist:0.5.3": chem-image, smiles-image, rsmi-image
 
 = ReShiki Typst Plugin Test
 
@@ -24,16 +24,16 @@
 #chem-image("benzene.mol", width: 25%)
 
 == SMILES input: benzene
-#chem-image("c1ccccc1", width: 25%)
+#smiles-image("c1ccccc1", width: 25%)
 
 == SMILES input: branched alkane
-#chem-image("CC(C)C(C)(C)C", width: 25%)
+#smiles-image("CC(C)C(C)(C)C", width: 25%)
 
 == SMILES input: strychnine
-#chem-image("C1CN2CC3=CCO[C@H]4CC(=O)N5[C@H]6[C@H]4[C@H]3C[C@H]2[C@@]61C7=CC=CC=C75", width: 30%)
+#smiles-image("C1CN2CC3=CCO[C@H]4CC(=O)N5[C@H]6[C@H]4[C@H]3C[C@H]2[C@@]61C7=CC=CC=C75", width: 30%)
 
 == RSMI input: reaction SMILES
-#chem-image("CCO.O=C=O>>CCOC(=O)O", format: "rsmi", width: 40%)
+#rsmi-image("CCO.O=C=O>>CCOC(=O)O", width: 40%)
 
 == Configuration example — set defaults once with .with()
 #let my-chem = chem-image.with(outline-text: true)
