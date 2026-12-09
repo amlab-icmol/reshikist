@@ -5,7 +5,7 @@ A WASM plugin wraps [ReShiki](https://reshiki.com/)'s renderer so that chemical 
 ## Quick start
 
 ```typst
-#import "@preview/reshikist:0.5.3": chem-image
+#import "@preview/reshikist:0.5.4": chem-image
 
 // File path — auto-detected from extension
 #chem-image("molecule.rsk", width: 30%)
@@ -58,7 +58,7 @@ Returns an `#image` element, or `none` if the input cannot be rendered.
 Set defaults once at the top of your document so you don't repeat them on every call.
 
 ```typst
-#import "@preview/reshikist:0.5.3": chem-image
+#import "@preview/reshikist:0.5.4": chem-image
 
 // Short example — outline text and load a custom font
 #let chem-image = chem-image.with(outline-text: true, fonts: ("fonts/ChemDraw.ttf",))
@@ -107,7 +107,7 @@ Fonts are especially useful with `outline-text: true`, because text-to-path conv
 All formats demonstrated:
 
 ```typst
-#import "@preview/reshikist:0.5.3": chem-image
+#import "@preview/reshikist:0.5.4": chem-image
 
 // Reshiki RSK file
 #chem-image("pyrrole.rsk", width: 30%)

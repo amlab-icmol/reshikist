@@ -98,10 +98,10 @@
 /// - `outline-text`: When `true`, convert text to SVG paths. Default `false`.
 /// - `fonts`: Array of font file paths (`str` or `path`) or raw `bytes`
 ///   to load before rendering.
-/// - `cmpd_dict`: Optional dictionary for label replacement.
+/// - `cmpd-dict`: Optional dictionary for label replacement.
 ///   For CDXML and RSK source files, occurrences of `##key##` in the
 ///   source text are replaced before rendering. Defaults to `none`.
-/// - `main-key`: Key used for the main label when `cmpd_dict` values are
+/// - `main-key`: Key used for the main label when `cmpd-dict` values are
 ///   nested dictionaries. Defaults to `"main"`.
 /// - `separator`: Delimiter that wraps the keys to search for.
 ///   Defaults to `"##"`.
@@ -116,7 +116,7 @@
   background: "canvas",
   outline-text: false,
   fonts: (),
-  cmpd_dict: none,
+  cmpd-dict: none,
   main-key: "main",
   separator: "##",
 ) = {
@@ -144,9 +144,9 @@
   let opts = _opts(background, outline-text)
   let format-bytes = bytes(render-format)
 
-  let result = if cmpd_dict != none {
+  let result = if cmpd-dict != none {
     let replacements = (:)
-    for (key, value) in cmpd_dict {
+    for (key, value) in cmpd-dict {
       if type(value) == dictionary {
         for (subkey, subvalue) in value {
           if subkey == main-key {
@@ -293,7 +293,7 @@
   background: "canvas",
   outline-text: false,
   fonts: (),
-  cmpd_dict: none,
+  cmpd-dict: none,
   main-key: "main",
   separator: "##",
   ..args
@@ -315,7 +315,7 @@
     background: background,
     outline-text: outline-text,
     fonts: resolved-fonts,
-    cmpd_dict: cmpd_dict,
+    cmpd-dict: cmpd-dict,
     main-key: main-key,
     separator: separator,
     ..args,

@@ -1,4 +1,4 @@
-#import "@preview/reshikist:0.5.3": chem-image, smiles-image, rsmi-image
+#import "@preview/reshikist:0.5.4": chem-image, smiles-image, rsmi-image
 
 = ReShiki Typst Plugin Test
 
