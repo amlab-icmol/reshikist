@@ -1,5 +1,13 @@
 #import "@preview/reshikist:0.6.0": chem-image, smiles-image, rsmi-image
 
+// Compound dictionary for label replacement in drawings.
+// Keys wrapped in ##...## in the source file are replaced during rendering.
+#let cmpd = (
+  substrate: (main: "1", R: "a"),
+  product: (main: "2", R: "a"),
+  reagent: "3",
+)
+
 = ReShiki Typst Plugin Test
 
 == Drawing styles
@@ -39,6 +47,18 @@
 
 === SMILES with preset
 #smiles-image("c1ccccc1", width: 25%, style: "nature")
+
+== Compound dictionary (label replacement)
+
+Drawings with `##placeholder##` text are replaced at render time.
+Even without placeholders the dictionary is valid and compiles fine.
+
+=== Label replacement with compound dictionary
+#chem-image("pyrrole.rsk", width: 30%, cmpd-dict: cmpd)
+
+=== Label replacement with custom style file
+#chem-image("pyrrole.rsk", width: 30%,
+  style: read("custom-bold.reshiki-style"), cmpd-dict: cmpd)
 
 == File paths, backgrounds, and formats
 
