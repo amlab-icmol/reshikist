@@ -26,8 +26,16 @@
 #chem-image("pyrrole.rsk", width: 30%, style: "presentation")
 
 === Inline JSON style
+// Partial JSON overrides. Fields that affect world/pt bonds need both values;
+// font and line fields can be changed independently.
 #chem-image("pyrrole.rsk", width: 30%,
-  style: "{\"name\":\"Custom\",\"bond_length_pt\":20.0,\"font_size_pt\":14.0}")
+  style: "{\"name\":\"Custom\",\"font_size_pt\":14.0,\"line_width_pt\":0.8,\"bold_width_pt\":2.0}")
+
+=== JSON style file (.reshiki-style)
+#chem-image("pyrrole.rsk", width: 30%, style: read("custom-bold.reshiki-style"))
+
+=== CDS style file (ChemDraw stationery)
+#chem-image("pyrrole.rsk", width: 30%, style: read("custom-bold.cds", encoding: none))
 
 === SMILES with preset
 #smiles-image("c1ccccc1", width: 25%, style: "nature")
