@@ -2,6 +2,38 @@
 
 = ReShiki Typst Plugin Test
 
+== Drawing styles
+
+=== Preset: ACS / JACS (default)
+#chem-image("pyrrole.rsk", width: 30%, style: "jacs")
+
+=== Preset: Nature
+#chem-image("pyrrole.rsk", width: 30%, style: "nature")
+
+=== Preset: RSC
+#chem-image("pyrrole.rsk", width: 30%, style: "rsc")
+
+=== Preset: Angewandte
+#chem-image("pyrrole.rsk", width: 30%, style: "angewandte")
+
+=== Preset: SYNLETT / SYNTHESIS
+#chem-image("pyrrole.rsk", width: 30%, style: "synthesis")
+
+=== Preset: ACS Document 1996
+#chem-image("pyrrole.rsk", width: 30%, style: "acs1996")
+
+=== Preset: Presentation
+#chem-image("pyrrole.rsk", width: 30%, style: "presentation")
+
+=== Inline JSON style
+#chem-image("pyrrole.rsk", width: 30%,
+  style: "{\"name\":\"Custom\",\"bond_length_pt\":20.0,\"font_size_pt\":14.0}")
+
+=== SMILES with preset
+#smiles-image("c1ccccc1", width: 25%, style: "nature")
+
+== File paths, backgrounds, and formats
+
 == Pyrrole — file path as string (auto-detected RSK)
 #chem-image("pyrrole.rsk", width: 30%)
 
