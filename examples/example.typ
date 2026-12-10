@@ -1,52 +1,88 @@
-#import "@preview/reshikist:0.6.0": chem-image, smiles-image, rsmi-image
-
 // Compound dictionary for label replacement in drawings.
 // Keys wrapped in ##...## in the source file are replaced during rendering.
 #let cmpd = (
-  substrate: (main: "1", R: "a"),
-  product: (main: "2", R: "a"),
+  substrate: "1a",
+  product: "2",
   reagent: "3",
 )
 
-= ReShiki Typst Plugin Test
+#import "lib.typ": *
 
-== Drawing styles
+#let chem-image(data, ..args) = { // Custom wrapper for proper path resolution
+  let resolved = if type(data) == str {
+    let (is-path, _) = _detect-path(data)
+    if is-path { path(data) } else { data }
+  } else { data }
+  chemistry-image(resolved, ..args)
+}
+
+#let chem-image = chem-image.with( // Configure defaults once
+  format: "auto",
+  width: auto,
+  height: auto,
+  background: "canvas",
+  outline-text: false,
+  //fonts: (path("fonts/font1.ttf"), path("fonts/font2.ttf")), // paths to font files
+
+// OPTIONAL! -- Only when a compound dictionary has been declared above (remove if this functionality is not used)
+  cmpd-dict: cmpd, // declare before with let or import
+  main-key: "main", // key in the dictionary for compound family numbers, see above (i.e. "1" in a family that contains 1a, 1b, 1c, etc..)
+  separator: "##", // wrapper for labels to be substituted in the artwork (i.e. "##substrate.Ph##")
+// ------------------------------------------------
+
+)
+
+
+
+#set text(font: "Liberation Sans")
+
+= ReShiki Typst Plugin Test - Input types
+
+== Original image (without compound label replacement)
+#chem-image("pyrrole.rsk", width: 30%, cmpd-dict: none)
+
+== ChemDraw (CDXML)
+#chem-image("indole.cdxml", width: 15%)
+
+== SMILES with preset
+#smiles-image("c1ccccc1", width: 25%, style: "nature")
+
+= Pyrrole — file path as string (ReShiki´s built-in styles)
 
 === Preset: ACS / JACS (default)
-#chem-image("pyrrole.rsk", width: 30%, style: "jacs")
+#chem-image("pyrrole.rsk", width: 15%, style: "jacs")
 
 === Preset: Nature
-#chem-image("pyrrole.rsk", width: 30%, style: "nature")
+#chem-image("pyrrole.rsk", width: 15%, style: "nature")
 
 === Preset: RSC
-#chem-image("pyrrole.rsk", width: 30%, style: "rsc")
+#chem-image("pyrrole.rsk", width: 15%, style: "rsc")
 
 === Preset: Angewandte
-#chem-image("pyrrole.rsk", width: 30%, style: "angewandte")
+#chem-image("pyrrole.rsk", width: 15%, style: "angewandte")
 
 === Preset: SYNLETT / SYNTHESIS
-#chem-image("pyrrole.rsk", width: 30%, style: "synthesis")
+#chem-image("pyrrole.rsk", width: 15%, style: "synthesis")
 
 === Preset: ACS Document 1996
-#chem-image("pyrrole.rsk", width: 30%, style: "acs1996")
+#chem-image("pyrrole.rsk", width: 15%, style: "acs1996")
 
 === Preset: Presentation
-#chem-image("pyrrole.rsk", width: 30%, style: "presentation")
+#chem-image("pyrrole.rsk", width: 15%, style: "presentation")
 
-=== Inline JSON style
+== Inline JSON style
 // Partial JSON overrides. Fields that affect world/pt bonds need both values;
 // font and line fields can be changed independently.
-#chem-image("pyrrole.rsk", width: 30%,
+#chem-image("pyrrole.rsk", width: 15%,
   style: "{\"name\":\"Custom\",\"font_size_pt\":14.0,\"line_width_pt\":0.8,\"bold_width_pt\":2.0}")
 
 === JSON style file (.reshiki-style)
-#chem-image("pyrrole.rsk", width: 30%, style: read("custom-bold.reshiki-style"))
+#chem-image("pyrrole.rsk", width: 15%, style: read("custom-bold.reshiki-style"))
 
 === CDS style file (ChemDraw stationery)
-#chem-image("pyrrole.rsk", width: 30%, style: read("custom-bold.cds", encoding: none))
+#chem-image("pyrrole.rsk", width: 15%, style: read("custom-bold.cds", encoding: none))
 
-=== SMILES with preset
-#smiles-image("c1ccccc1", width: 25%, style: "nature")
+
 
 == Compound dictionary (label replacement)
 
@@ -54,47 +90,24 @@ Drawings with `##placeholder##` text are replaced at render time.
 Even without placeholders the dictionary is valid and compiles fine.
 
 === Label replacement with compound dictionary
-#chem-image("pyrrole.rsk", width: 30%, cmpd-dict: cmpd)
+#chem-image("pyrrole.rsk", width: 15%, cmpd-dict: cmpd)
 
 === Label replacement with custom style file
-#chem-image("pyrrole.rsk", width: 30%,
+#chem-image("pyrrole.rsk", width: 15%,
   style: read("custom-bold.reshiki-style"), cmpd-dict: cmpd)
 
-== File paths, backgrounds, and formats
+= File paths and formats
 
-== Pyrrole — file path as string (auto-detected RSK)
-#chem-image("pyrrole.rsk", width: 30%)
+== Path specified RSK
+#chem-image(path("pyrrole.rsk"), width: 15%)
 
-== Polycyclic structure RSK — explicit format with bytes
+== Polycyclic structure RSK — explicit format
 #chem-image(read("molecule.rsk", encoding: none), format: "rsk", width: 40%)
 
+= Added backgrounds
 == Transparent background
-#chem-image("pyrrole.rsk", width: 30%, background: "transparent")
+#chem-image("pyrrole.rsk", width: 15%, background: "transparent")
 
 == Blue background
-#chem-image("pyrrole.rsk", width: 30%, background: rgb(240, 248, 255))
+#chem-image("pyrrole.rsk", width: 15%, background: rgb(240, 248, 255))
 
-== ChemDraw (CDXML)
-#chem-image("indole.cdxml", width: 30%)
-
-== Pyrrole with outlined text
-#chem-image("pyrrole.rsk", width: 30%, outline-text: true)
-
-== MOL file (benzene)
-#chem-image("benzene.mol", width: 25%)
-
-== SMILES input: benzene
-#smiles-image("c1ccccc1", width: 25%)
-
-== SMILES input: branched alkane
-#smiles-image("CC(C)C(C)(C)C", width: 25%)
-
-== SMILES input: strychnine
-#smiles-image("C1CN2CC3=CCO[C@H]4CC(=O)N5[C@H]6[C@H]4[C@H]3C[C@H]2[C@@]61C7=CC=CC=C75", width: 30%)
-
-== RSMI input: reaction SMILES
-#rsmi-image("CCO.O=C=O>>CCOC(=O)O", width: 40%)
-
-== Configuration example — set defaults once with .with()
-#let my-chem = chem-image.with(outline-text: true)
-#my-chem("pyrrole.rsk", width: 30%)
